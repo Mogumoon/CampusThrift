@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: campus-thrift-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: campus
+      POSTGRES_DB: campus_thrift
+    ports:
+      - "55432:5432"
+    volumes:
+      - campus_thrift_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus -d campus_thrift"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  campus_thrift_pgdata:

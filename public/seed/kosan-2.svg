@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Peralatan Kos">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="700" cy="80" r="150" fill="#ffffff" opacity="0.08"/>
+  <circle cx="80" cy="540" r="120" fill="#ffffff" opacity="0.07"/>
+  <g transform="translate(400 280)"><g fill="#ffffff" opacity="0.95"><rect x="-120" y="-40" width="240" height="130" rx="18"/><rect x="-135" y="-60" width="270" height="24" rx="12"/><rect x="-150" y="-85" width="50" height="10" rx="5" transform="rotate(-20 -125 -80)"/><rect x="100" y="-85" width="50" height="10" rx="5" transform="rotate(20 125 -80)"/></g></g>
+  <text x="400" y="520" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#ffffff" opacity="0.9" font-weight="600" letter-spacing="1">Peralatan Kos</text>
+</svg>
