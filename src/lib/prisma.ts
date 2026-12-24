@@ -4,9 +4,13 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
+// Di Vercel, DATABASE_URL adalah koneksi direct (untuk migrasi); query aplikasi wajib lewat pooled.
+const databaseUrl = process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL;
+
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
+    ...(databaseUrl ? { datasources: { db: { url: databaseUrl } } } : {}),
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 

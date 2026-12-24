@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+﻿import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 import { CAMPUSES, CATEGORIES } from "../src/lib/constants";
@@ -129,7 +129,7 @@ async function main() {
       campus: "depok",
       condition: "GOOD" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/buku.svg",
+      image: "/uploads/1796626142387-5333d762-2aae-48fe-bdb5-9c01317e99fa.jpg",
       days: 2,
     },
     {
@@ -143,7 +143,7 @@ async function main() {
       campus: "kalimalang",
       condition: "LIKE_NEW" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/buku-2.svg",
+      image: "/uploads/1796626161986-15d2d55c-1862-4675-b09d-4a3554265f9c.jpg",
       days: 3,
     },
     {
@@ -157,7 +157,7 @@ async function main() {
       campus: "kalimalang",
       condition: "GOOD" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/praktikum.svg",
+      image: "/uploads/1796626196503-c5898873-150b-4970-b45f-ec6791328db1.jpg",
       days: 5,
     },
     {
@@ -171,7 +171,7 @@ async function main() {
       campus: "depok",
       condition: "LIKE_NEW" as const,
       status: "BOOKED" as const,
-      image: "/seed/elektronik.svg",
+      image: "/uploads/1796626283993-59e31906-c574-42a1-8082-623377ff3b84.jpg",
       days: 6,
     },
     {
@@ -185,7 +185,7 @@ async function main() {
       campus: "karawaci",
       condition: "GOOD" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/kosan.svg",
+      image: "/uploads/1796626112331-80ab78b1-e460-4a8f-8289-14a302a7dab8.webp",
       days: 1,
     },
     {
@@ -199,7 +199,7 @@ async function main() {
       campus: "depok",
       condition: "FAIR" as const,
       status: "SOLD" as const,
-      image: "/seed/kosan-2.svg",
+      image: "/uploads/1796626258120-9398dbd9-6d4e-43ab-819c-213fd4b16014.jpg",
       days: 12,
     },
     {
@@ -213,7 +213,7 @@ async function main() {
       campus: "kalimalang",
       condition: "LIKE_NEW" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/kosan-3.svg",
+      image: "/uploads/1796626180995-3aa21403-6992-4f24-b040-0c8b28fdf4a0.webp",
       days: 4,
     },
     {
@@ -227,7 +227,7 @@ async function main() {
       campus: "salemba",
       condition: "GOOD" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/buku-3.svg",
+      image: "/uploads/1796626211099-3ae7f770-73b3-4b4c-8d69-1abd6789e230.jpg",
       days: 7,
     },
     {
@@ -241,7 +241,7 @@ async function main() {
       campus: "cengkareng",
       condition: "GOOD" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/lainnya.svg",
+      image: "/uploads/1796626226053-b6b932e2-b5da-4787-bf6b-7874b45ae329.jpg",
       days: 9,
     },
     {
@@ -255,65 +255,65 @@ async function main() {
       campus: "depok",
       condition: "FAIR" as const,
       status: "AVAILABLE" as const,
-      image: "/seed/elektronik-2.svg",
+      image: "/uploads/1796626243738-ca00c2f8-cc0d-4d29-b2f6-c0ebe064e110.jpg",
       days: 10,
     },
   ];
 
-  // 40 produk tambahan supaya katalog berisi 50 item. Foto masih placeholder SVG seed;
-  // admin bisa menggantinya lewat Edit produk, dan seed tidak akan menimpa foto itu.
+  // 40 produk tambahan supaya katalog berisi 50 item. Semua foto memakai file di
+  // public/uploads; admin tetap bisa menggantinya lewat Edit produk.
   const additionalProducts = [
     // Buku & diktat
-    { id: "prod-algoritma", seller: "raka@student.gunadarma.ac.id", title: "Algoritma & Pemrograman Rinaldi Munir", description: "Buku algoritma untuk mata kuliah semester awal. Halaman lengkap, sampul sedikit lecet di sudut.", price: 75000, category: "buku-diktat", campus: "depok", condition: "GOOD", image: "/seed/buku.svg", days: 4 },
-    { id: "prod-fisika-dasar", seller: "sinta@student.gunadarma.ac.id", title: "Fisika Dasar Halliday Jilid 1", description: "Buku Fisika Dasar terbitan Erlangga, jilid 1. Tidak ada halaman hilang, ada beberapa sorotan stabilo.", price: 95000, category: "buku-diktat", campus: "kalimalang", condition: "GOOD", image: "/seed/buku-2.svg", days: 8 },
-    { id: "prod-basis-data", seller: "bagas@student.gunadarma.ac.id", title: "Diktat Basis Data Semester 3", description: "Diktat basis data plus contoh soal normalisasi. Masih bersih, jarang dipakai kuliah.", price: 40000, category: "buku-diktat", campus: "karawaci", condition: "LIKE_NEW", image: "/seed/buku-3.svg", days: 3 },
-    { id: "prod-jaringan", seller: "nadia@student.gunadarma.ac.id", title: "Jaringan Komputer Tanenbaum Edisi 5", description: "Buku jaringan komputer tebal, kondisi baik. Cocok untuk referensi tugas dan skripsi.", price: 140000, category: "buku-diktat", campus: "depok", condition: "GOOD", image: "/seed/buku.svg", days: 6 },
-    { id: "prod-modul-web", seller: "raka@student.gunadarma.ac.id", title: "Modul Praktikum Pemrograman Web", description: "Modul praktikum web lengkap dengan lembar kerja. Kunci jawaban ada di catatan terpisah, bisa ditanyakan.", price: 35000, category: "buku-diktat", campus: "jatiwaringin", condition: "LIKE_NEW", image: "/seed/buku-2.svg", days: 2 },
-    { id: "prod-statistika", seller: "sinta@student.gunadarma.ac.id", title: "Buku Statistika Deskriptif", description: "Buku statistika dasar untuk ekonomi. Ada nama pemilik di halaman pertama.", price: 50000, category: "buku-diktat", campus: "salemba", condition: "GOOD", image: "/seed/buku-3.svg", days: 11 },
-    { id: "prod-kamus", seller: "bagas@student.gunadarma.ac.id", title: "Kamus Inggris-Indonesia Oxford", description: "Kamus tebal, sampul sudah dobel. Isi masih layak dibaca, cocok untuk tugas terjemahan.", price: 60000, category: "buku-diktat", campus: "cengkareng", condition: "FAIR", image: "/seed/buku.svg", days: 14 },
-    { id: "prod-manajemen", seller: "nadia@student.gunadarma.ac.id", title: "Manajemen Keuangan Brigham", description: "Buku manajemen keuangan untuk mahasiswa ekonomi. Kondisi rapi, tanpa coretan.", price: 90000, category: "buku-diktat", campus: "depok", condition: "GOOD", image: "/seed/buku-2.svg", days: 5 },
+    { id: "prod-algoritma", seller: "raka@student.gunadarma.ac.id", title: "Algoritma & Pemrograman Rinaldi Munir", description: "Buku algoritma untuk mata kuliah semester awal. Halaman lengkap, sampul sedikit lecet di sudut.", price: 75000, category: "buku-diktat", campus: "depok", condition: "GOOD", image: "/uploads/internet-algoritma-sq.jpg", days: 4 },
+    { id: "prod-fisika-dasar", seller: "sinta@student.gunadarma.ac.id", title: "Fisika Dasar Halliday Jilid 1", description: "Buku Fisika Dasar terbitan Erlangga, jilid 1. Tidak ada halaman hilang, ada beberapa sorotan stabilo.", price: 95000, category: "buku-diktat", campus: "kalimalang", condition: "GOOD", image: "/uploads/internet-fisika-dasar-sq.jpg", days: 8 },
+    { id: "prod-basis-data", seller: "bagas@student.gunadarma.ac.id", title: "Diktat Basis Data Semester 3", description: "Diktat basis data plus contoh soal normalisasi. Masih bersih, jarang dipakai kuliah.", price: 40000, category: "buku-diktat", campus: "karawaci", condition: "LIKE_NEW", image: "/uploads/internet-basis-data-sq.jpg", days: 3 },
+    { id: "prod-jaringan", seller: "nadia@student.gunadarma.ac.id", title: "Jaringan Komputer Tanenbaum Edisi 5", description: "Buku jaringan komputer tebal, kondisi baik. Cocok untuk referensi tugas dan skripsi.", price: 140000, category: "buku-diktat", campus: "depok", condition: "GOOD", image: "/uploads/internet-jaringan-sq.jpg", days: 6 },
+    { id: "prod-modul-web", seller: "raka@student.gunadarma.ac.id", title: "Modul Praktikum Pemrograman Web", description: "Modul praktikum web lengkap dengan lembar kerja. Kunci jawaban ada di catatan terpisah, bisa ditanyakan.", price: 35000, category: "buku-diktat", campus: "jatiwaringin", condition: "LIKE_NEW", image: "/uploads/internet-modul-web-sq.jpg", days: 2 },
+    { id: "prod-statistika", seller: "sinta@student.gunadarma.ac.id", title: "Buku Statistika Deskriptif", description: "Buku statistika dasar untuk ekonomi. Ada nama pemilik di halaman pertama.", price: 50000, category: "buku-diktat", campus: "salemba", condition: "GOOD", image: "/uploads/internet-statistika-sq.jpg", days: 11 },
+    { id: "prod-kamus", seller: "bagas@student.gunadarma.ac.id", title: "Kamus Inggris-Indonesia Oxford", description: "Kamus tebal, sampul sudah dobel. Isi masih layak dibaca, cocok untuk tugas terjemahan.", price: 60000, category: "buku-diktat", campus: "cengkareng", condition: "FAIR", image: "/uploads/internet-kamus-sq.jpg", days: 14 },
+    { id: "prod-manajemen", seller: "nadia@student.gunadarma.ac.id", title: "Manajemen Keuangan Brigham", description: "Buku manajemen keuangan untuk mahasiswa ekonomi. Kondisi rapi, tanpa coretan.", price: 90000, category: "buku-diktat", campus: "depok", condition: "GOOD", image: "/uploads/internet-manajemen-sq.jpg", days: 5 },
 
     // Alat praktikum
-    { id: "prod-jaslab-l", seller: "sinta@student.gunadarma.ac.id", title: "Jas Laboratorium Ukuran L", description: "Jas lab putih ukuran L, kancing lengkap. Sudah dicuci, siap pakai untuk praktikum.", price: 55000, category: "alat-praktikum", campus: "kalimalang", condition: "GOOD", image: "/seed/praktikum.svg", days: 7 },
-    { id: "prod-kacamata-safety", seller: "raka@student.gunadarma.ac.id", title: "Kacamata Safety Proyek", description: "Kacamata pelindung bening, lensa belum lecet. Baru dipakai beberapa kali.", price: 30000, category: "alat-praktikum", campus: "depok", condition: "LIKE_NEW", image: "/seed/praktikum.svg", days: 1 },
-    { id: "prod-mikroskop", seller: "bagas@student.gunadarma.ac.id", title: "Mikroskop Mini Biologi 100x", description: "Mikroskop portabel untuk praktikum biologi dasar. Tulisan di lensa masih jelas.", price: 155000, category: "alat-praktikum", campus: "karawaci", condition: "GOOD", image: "/seed/praktikum.svg", days: 9, status: "BOOKED" },
-    { id: "prod-gelas-ukur", seller: "nadia@student.gunadarma.ac.id", title: "Set Gelas Ukur 100ml Isi 3", description: "Tiga gelas ukur kaca 100ml, skala masih terbaca. Dikemas aman kalau dikirim.", price: 45000, category: "alat-praktikum", campus: "depok", condition: "LIKE_NEW", image: "/seed/praktikum.svg", days: 4 },
-    { id: "prod-multimeter", seller: "raka@student.gunadarma.ac.id", title: "Multimeter Digital SANWA", description: "Multimeter digital SANWA, probe lengkap dan masih akurat. Jarang dipakai setelah praktikum.", price: 185000, category: "alat-praktikum", campus: "depok", condition: "GOOD", image: "/seed/praktikum.svg", days: 10 },
-    { id: "prod-solder", seller: "bagas@student.gunadarma.ac.id", title: "Toolkit Solder 60W + Timah", description: "Solder 60W dengan dudukan, spons, dan timah secukupnya. Cocok untuk tugas rangkaian.", price: 95000, category: "alat-praktikum", campus: "cengkareng", condition: "GOOD", image: "/seed/praktikum.svg", days: 6 },
-    { id: "prod-helm-safety", seller: "sinta@student.gunadarma.ac.id", title: "Helm Safety Proyek", description: "Helm proyek warna kuning, tali dalam masih bagus. Dipakai sekali untuk kunjungan lapangan.", price: 40000, category: "alat-praktikum", campus: "kalimalang", condition: "GOOD", image: "/seed/praktikum.svg", days: 13 },
+    { id: "prod-jaslab-l", seller: "sinta@student.gunadarma.ac.id", title: "Jas Laboratorium Ukuran L", description: "Jas lab putih ukuran L, kancing lengkap. Sudah dicuci, siap pakai untuk praktikum.", price: 55000, category: "alat-praktikum", campus: "kalimalang", condition: "GOOD", image: "/uploads/internet-jaslab-l-sq.jpg", days: 7 },
+    { id: "prod-kacamata-safety", seller: "raka@student.gunadarma.ac.id", title: "Kacamata Safety Proyek", description: "Kacamata pelindung bening, lensa belum lecet. Baru dipakai beberapa kali.", price: 30000, category: "alat-praktikum", campus: "depok", condition: "LIKE_NEW", image: "/uploads/internet-kacamata-safety-sq.jpg", days: 1 },
+    { id: "prod-mikroskop", seller: "bagas@student.gunadarma.ac.id", title: "Mikroskop Mini Biologi 100x", description: "Mikroskop portabel untuk praktikum biologi dasar. Tulisan di lensa masih jelas.", price: 155000, category: "alat-praktikum", campus: "karawaci", condition: "GOOD", image: "/uploads/internet-mikroskop-sq.jpg", days: 9, status: "BOOKED" },
+    { id: "prod-gelas-ukur", seller: "nadia@student.gunadarma.ac.id", title: "Set Gelas Ukur 100ml Isi 3", description: "Tiga gelas ukur kaca 100ml, skala masih terbaca. Dikemas aman kalau dikirim.", price: 45000, category: "alat-praktikum", campus: "depok", condition: "LIKE_NEW", image: "/uploads/internet-gelas-ukur-sq.jpg", days: 4 },
+    { id: "prod-multimeter", seller: "raka@student.gunadarma.ac.id", title: "Multimeter Digital SANWA", description: "Multimeter digital SANWA, probe lengkap dan masih akurat. Jarang dipakai setelah praktikum.", price: 185000, category: "alat-praktikum", campus: "depok", condition: "GOOD", image: "/uploads/internet-multimeter-sq.jpg", days: 10 },
+    { id: "prod-solder", seller: "bagas@student.gunadarma.ac.id", title: "Toolkit Solder 60W + Timah", description: "Solder 60W dengan dudukan, spons, dan timah secukupnya. Cocok untuk tugas rangkaian.", price: 95000, category: "alat-praktikum", campus: "cengkareng", condition: "GOOD", image: "/uploads/internet-solder-sq.jpg", days: 6 },
+    { id: "prod-helm-safety", seller: "sinta@student.gunadarma.ac.id", title: "Helm Safety Proyek", description: "Helm proyek warna kuning, tali dalam masih bagus. Dipakai sekali untuk kunjungan lapangan.", price: 40000, category: "alat-praktikum", campus: "kalimalang", condition: "GOOD", image: "/uploads/internet-helm-safety-sq.jpg", days: 13 },
 
     // Barang kosan
-    { id: "prod-lampu-belajar", seller: "nadia@student.gunadarma.ac.id", title: "Lampu Belajar LED Lipat", description: "Lampu belajar LED lipat dengan tiga tingkat terang. Kabel dan adaptor masih lengkap.", price: 65000, category: "barang-kosan", campus: "depok", condition: "LIKE_NEW", image: "/seed/kosan.svg", days: 2 },
-    { id: "prod-setrika", seller: "sinta@student.gunadarma.ac.id", title: "Setrika Listrik Philips", description: "Setrika listrik Philips yang masih panasnya normal. Basis sedikit baret tapi tidak lengket.", price: 85000, category: "barang-kosan", campus: "kalimalang", condition: "GOOD", image: "/seed/kosan-2.svg", days: 8 },
-    { id: "prod-setrika-uap", seller: "sinta@student.gunadarma.ac.id", title: "Setrika Uap Portabel", description: "Setrika uap kecil untuk baju kuliah. Tangki air tidak bocor, kabel aman.", price: 60000, category: "barang-kosan", campus: "kalimalang", condition: "GOOD", image: "/seed/kosan-2.svg", days: 5 },
-    { id: "prod-rak-sepatu", seller: "bagas@student.gunadarma.ac.id", title: "Rak Sepatu Plastik 4 Tingkat", description: "Rak sepatu plastik empat tingkat, masih kokoh. Bisa dilepas pasang tanpa alat.", price: 50000, category: "barang-kosan", campus: "karawaci", condition: "GOOD", image: "/seed/kosan-3.svg", days: 12 },
-    { id: "prod-rice-cooker", seller: "raka@student.gunadarma.ac.id", title: "Rice Cooker Mini 1.2L", description: "Rice cooker mini untuk satu sampai dua orang. Panci dalam masih anti lengket.", price: 120000, category: "barang-kosan", campus: "depok", condition: "LIKE_NEW", image: "/seed/kosan.svg", days: 5 },
-    { id: "prod-meja-lipat", seller: "nadia@student.gunadarma.ac.id", title: "Meja Lipat Belajar", description: "Meja lipat kayu untuk belajar di kasur. Engsel masih kuat dan permukaan rapi.", price: 70000, category: "barang-kosan", campus: "jatiwaringin", condition: "GOOD", image: "/seed/kosan-2.svg", days: 9 },
-    { id: "prod-kasur-lipat", seller: "bagas@student.gunadarma.ac.id", title: "Kasur Lipat Busa 90cm", description: "Kasur busa lipat kualitas sedang, tebal sekitar 8 cm. Sudah dibersihkan, ada sarung baru.", price: 110000, category: "barang-kosan", campus: "cengkareng", condition: "GOOD", image: "/seed/kosan-3.svg", days: 15 },
-    { id: "prod-termos", seller: "sinta@student.gunadarma.ac.id", title: "Termos Air Panas 1 Liter", description: "Termos stainless 1 liter, tutup rapat dan tahan panas sekitar enam jam.", price: 45000, category: "barang-kosan", campus: "salemba", condition: "LIKE_NEW", image: "/seed/kosan.svg", days: 3 },
+    { id: "prod-lampu-belajar", seller: "nadia@student.gunadarma.ac.id", title: "Lampu Belajar LED Lipat", description: "Lampu belajar LED lipat dengan tiga tingkat terang. Kabel dan adaptor masih lengkap.", price: 65000, category: "barang-kosan", campus: "depok", condition: "LIKE_NEW", image: "/uploads/internet-lampu-belajar-sq.jpg", days: 2 },
+    { id: "prod-setrika", seller: "sinta@student.gunadarma.ac.id", title: "Setrika Listrik Philips", description: "Setrika listrik Philips yang masih panasnya normal. Basis sedikit baret tapi tidak lengket.", price: 85000, category: "barang-kosan", campus: "kalimalang", condition: "GOOD", image: "/uploads/internet-setrika-sq.jpg", days: 8 },
+    { id: "prod-setrika-uap", seller: "sinta@student.gunadarma.ac.id", title: "Setrika Uap Portabel", description: "Setrika uap kecil untuk baju kuliah. Tangki air tidak bocor, kabel aman.", price: 60000, category: "barang-kosan", campus: "kalimalang", condition: "GOOD", image: "/uploads/internet-setrika-uap-sq.jpg", days: 5 },
+    { id: "prod-rak-sepatu", seller: "bagas@student.gunadarma.ac.id", title: "Rak Sepatu Plastik 4 Tingkat", description: "Rak sepatu plastik empat tingkat, masih kokoh. Bisa dilepas pasang tanpa alat.", price: 50000, category: "barang-kosan", campus: "karawaci", condition: "GOOD", image: "/uploads/internet-rak-sepatu-sq.jpg", days: 12 },
+    { id: "prod-rice-cooker", seller: "raka@student.gunadarma.ac.id", title: "Rice Cooker Mini 1.2L", description: "Rice cooker mini untuk satu sampai dua orang. Panci dalam masih anti lengket.", price: 120000, category: "barang-kosan", campus: "depok", condition: "LIKE_NEW", image: "/uploads/internet-rice-cooker-sq.jpg", days: 5 },
+    { id: "prod-meja-lipat", seller: "nadia@student.gunadarma.ac.id", title: "Meja Lipat Belajar", description: "Meja lipat kayu untuk belajar di kasur. Engsel masih kuat dan permukaan rapi.", price: 70000, category: "barang-kosan", campus: "jatiwaringin", condition: "GOOD", image: "/uploads/internet-meja-lipat-sq.jpg", days: 9 },
+    { id: "prod-kasur-lipat", seller: "bagas@student.gunadarma.ac.id", title: "Kasur Lipat Busa 90cm", description: "Kasur busa lipat kualitas sedang, tebal sekitar 8 cm. Sudah dibersihkan, ada sarung baru.", price: 110000, category: "barang-kosan", campus: "cengkareng", condition: "GOOD", image: "/uploads/internet-kasur-lipat-sq.jpg", days: 15 },
+    { id: "prod-termos", seller: "sinta@student.gunadarma.ac.id", title: "Termos Air Panas 1 Liter", description: "Termos stainless 1 liter, tutup rapat dan tahan panas sekitar enam jam.", price: 45000, category: "barang-kosan", campus: "salemba", condition: "LIKE_NEW", image: "/uploads/internet-termos-sq.jpg", days: 3 },
 
     // Elektronik
-    { id: "prod-mouse", seller: "raka@student.gunadarma.ac.id", title: "Mouse Logitech M330 Silent", description: "Mouse wireless senyap, receiver USB ada di tutup bawah. Baterai masih awet.", price: 110000, category: "elektronik", campus: "depok", condition: "LIKE_NEW", image: "/seed/elektronik.svg", days: 4 },
-    { id: "prod-keyboard", seller: "bagas@student.gunadarma.ac.id", title: "Keyboard Mechanical Rexus", description: "Keyboard mekanikal tenkeyless dengan switch biru. Semua tombol berfungsi, kabel USB lepas pasang.", price: 210000, category: "elektronik", campus: "karawaci", condition: "GOOD", image: "/seed/elektronik-2.svg", days: 7 },
-    { id: "prod-headset", seller: "nadia@student.gunadarma.ac.id", title: "Headset HyperX Cloud Stinger", description: "Headset gaming dengan mikrofon lipat. Bantalan masih bagus, suara kiri kanan normal.", price: 450000, category: "elektronik", campus: "depok", condition: "GOOD", image: "/seed/elektronik.svg", days: 6 },
-    { id: "prod-speaker-bt", seller: "sinta@student.gunadarma.ac.id", title: "Speaker Bluetooth JBL Go 3", description: "Speaker portabel JBL Go 3, baterai masih tahan sekitar empat jam. Ada bekas pemakaian di sudut.", price: 380000, category: "elektronik", campus: "kalimalang", condition: "LIKE_NEW", image: "/seed/elektronik-2.svg", days: 3 },
-    { id: "prod-flashdisk", seller: "bagas@student.gunadarma.ac.id", title: "Flashdisk SanDisk 64GB", description: "Flashdisk USB 3.0, sudah diformat ulang. Tutup karet masih menempel.", price: 55000, category: "elektronik", campus: "cengkareng", condition: "LIKE_NEW", image: "/seed/elektronik.svg", days: 2 },
-    { id: "prod-webcam", seller: "raka@student.gunadarma.ac.id", title: "Webcam Logitech C270", description: "Webcam 720p untuk kuliah online dan rapat organisasi. Jepitan dan mikrofon berfungsi.", price: 175000, category: "elektronik", campus: "depok", condition: "GOOD", image: "/seed/elektronik-2.svg", days: 10 },
-    { id: "prod-powerbank", seller: "nadia@student.gunadarma.ac.id", title: "Power Bank Anker 10000mAh", description: "Power bank Anker 10000mAh, port masih kencang dan pengisian normal. Dijual karena dapat hadiah baru.", price: 185000, category: "elektronik", campus: "depok", condition: "LIKE_NEW", image: "/seed/elektronik.svg", days: 5 },
-    { id: "prod-charger", seller: "sinta@student.gunadarma.ac.id", title: "Charger Laptop Lenovo 65W", description: "Adaptor charger Lenovo 65W dengan kabel daya. Cocok untuk seri ThinkPad atau IdeaPad lama.", price: 90000, category: "elektronik", campus: "kalimalang", condition: "GOOD", image: "/seed/elektronik-2.svg", days: 12 },
+    { id: "prod-mouse", seller: "raka@student.gunadarma.ac.id", title: "Mouse Logitech M330 Silent", description: "Mouse wireless senyap, receiver USB ada di tutup bawah. Baterai masih awet.", price: 110000, category: "elektronik", campus: "depok", condition: "LIKE_NEW", image: "/uploads/internet-mouse-sq.jpg", days: 4 },
+    { id: "prod-keyboard", seller: "bagas@student.gunadarma.ac.id", title: "Keyboard Mechanical Rexus", description: "Keyboard mekanikal tenkeyless dengan switch biru. Semua tombol berfungsi, kabel USB lepas pasang.", price: 210000, category: "elektronik", campus: "karawaci", condition: "GOOD", image: "/uploads/internet-keyboard-sq.jpg", days: 7 },
+    { id: "prod-headset", seller: "nadia@student.gunadarma.ac.id", title: "Headset HyperX Cloud Stinger", description: "Headset gaming dengan mikrofon lipat. Bantalan masih bagus, suara kiri kanan normal.", price: 450000, category: "elektronik", campus: "depok", condition: "GOOD", image: "/uploads/internet-headset-sq.jpg", days: 6 },
+    { id: "prod-speaker-bt", seller: "sinta@student.gunadarma.ac.id", title: "Speaker Bluetooth JBL Go 3", description: "Speaker portabel JBL Go 3, baterai masih tahan sekitar empat jam. Ada bekas pemakaian di sudut.", price: 380000, category: "elektronik", campus: "kalimalang", condition: "LIKE_NEW", image: "/uploads/internet-speaker-bt-sq.jpg", days: 3 },
+    { id: "prod-flashdisk", seller: "bagas@student.gunadarma.ac.id", title: "Flashdisk SanDisk 64GB", description: "Flashdisk USB 3.0, sudah diformat ulang. Tutup karet masih menempel.", price: 55000, category: "elektronik", campus: "cengkareng", condition: "LIKE_NEW", image: "/uploads/internet-flashdisk-sq.jpg", days: 2 },
+    { id: "prod-webcam", seller: "raka@student.gunadarma.ac.id", title: "Webcam Logitech C270", description: "Webcam 720p untuk kuliah online dan rapat organisasi. Jepitan dan mikrofon berfungsi.", price: 175000, category: "elektronik", campus: "depok", condition: "GOOD", image: "/uploads/internet-webcam-sq.jpg", days: 10 },
+    { id: "prod-powerbank", seller: "nadia@student.gunadarma.ac.id", title: "Power Bank Anker 10000mAh", description: "Power bank Anker 10000mAh, port masih kencang dan pengisian normal. Dijual karena dapat hadiah baru.", price: 185000, category: "elektronik", campus: "depok", condition: "LIKE_NEW", image: "/uploads/internet-powerbank-sq.jpg", days: 5 },
+    { id: "prod-charger", seller: "sinta@student.gunadarma.ac.id", title: "Charger Laptop Lenovo 65W", description: "Adaptor charger Lenovo 65W dengan kabel daya. Cocok untuk seri ThinkPad atau IdeaPad lama.", price: 90000, category: "elektronik", campus: "kalimalang", condition: "GOOD", image: "/uploads/internet-charger-sq.jpg", days: 12 },
 
     // Fashion
-    { id: "prod-kemeja-flanel", seller: "nadia@student.gunadarma.ac.id", title: "Kemeja Flanel Uniqlo Ukuran M", description: "Kemeja flanel motif kotak, ukuran M. Sudah terjual, terima kasih!", price: 75000, category: "fashion", campus: "depok", condition: "LIKE_NEW", image: "/seed/lainnya.svg", days: 20, status: "SOLD" },
-    { id: "prod-ransel-eiger", seller: "raka@student.gunadarma.ac.id", title: "Tas Ransel Eiger 25L", description: "Tas ransel Eiger 25 liter dengan slot laptop 14 inci. Resleting dan jahitan aman.", price: 180000, category: "fashion", campus: "depok", condition: "GOOD", image: "/seed/lainnya.svg", days: 9 },
-    { id: "prod-jaket-bomber", seller: "bagas@student.gunadarma.ac.id", title: "Jaket Bomber Hitam Ukuran L", description: "Jaket bomber hitam polos ukuran L. Bahan tebal, pinggang masih lentur.", price: 95000, category: "fashion", campus: "karawaci", condition: "GOOD", image: "/seed/lainnya.svg", days: 6 },
-    { id: "prod-sepatu-converse", seller: "sinta@student.gunadarma.ac.id", title: "Sepatu Converse All Star Size 42", description: "Sepatu kanvas hitam ukuran 42. Sol masih tebal, ada bekas pemakaian wajar.", price: 250000, category: "fashion", campus: "kalimalang", condition: "FAIR", image: "/seed/lainnya.svg", days: 8 },
-    { id: "prod-chino", seller: "nadia@student.gunadarma.ac.id", title: "Celana Chino Cream Size 32", description: "Celana chino warna krem ukuran 32, potongan ramping. Baru dicuci, siap pakai.", price: 85000, category: "fashion", campus: "depok", condition: "GOOD", image: "/seed/lainnya.svg", days: 5 },
+    { id: "prod-kemeja-flanel", seller: "nadia@student.gunadarma.ac.id", title: "Kemeja Flanel Uniqlo Ukuran M", description: "Kemeja flanel motif kotak, ukuran M. Sudah terjual, terima kasih!", price: 75000, category: "fashion", campus: "depok", condition: "LIKE_NEW", image: "/uploads/internet-kemeja-flanel-sq.jpg", days: 20, status: "SOLD" },
+    { id: "prod-ransel-eiger", seller: "raka@student.gunadarma.ac.id", title: "Tas Ransel Eiger 25L", description: "Tas ransel Eiger 25 liter dengan slot laptop 14 inci. Resleting dan jahitan aman.", price: 180000, category: "fashion", campus: "depok", condition: "GOOD", image: "/uploads/internet-ransel-eiger-sq.jpg", days: 9 },
+    { id: "prod-jaket-bomber", seller: "bagas@student.gunadarma.ac.id", title: "Jaket Bomber Hitam Ukuran L", description: "Jaket bomber hitam polos ukuran L. Bahan tebal, pinggang masih lentur.", price: 95000, category: "fashion", campus: "karawaci", condition: "GOOD", image: "/uploads/internet-jaket-bomber-sq.jpg", days: 6 },
+    { id: "prod-sepatu-converse", seller: "sinta@student.gunadarma.ac.id", title: "Sepatu Converse All Star Size 42", description: "Sepatu kanvas hitam ukuran 42. Sol masih tebal, ada bekas pemakaian wajar.", price: 250000, category: "fashion", campus: "kalimalang", condition: "FAIR", image: "/uploads/internet-sepatu-converse-sq.jpg", days: 8 },
+    { id: "prod-chino", seller: "nadia@student.gunadarma.ac.id", title: "Celana Chino Cream Size 32", description: "Celana chino warna krem ukuran 32, potongan ramping. Baru dicuci, siap pakai.", price: 85000, category: "fashion", campus: "depok", condition: "GOOD", image: "/uploads/internet-chino-sq.jpg", days: 5 },
 
     // Lainnya
-    { id: "prod-payung", seller: "raka@student.gunadarma.ac.id", title: "Payung Lipat Anti UV", description: "Payung lipat hitam dengan lapisan anti UV. Rangka masih kencang, masuk tas kecil.", price: 35000, category: "lainnya", campus: "jatiwaringin", condition: "LIKE_NEW", image: "/seed/lainnya.svg", days: 2 },
-    { id: "prod-tumbler", seller: "sinta@student.gunadarma.ac.id", title: "Tumbler Botol Minum 750ml", description: "Tumbler 750ml warna gelap, sumbat karet tidak bocor. Ikut sedotan dan sikat pembersih.", price: 40000, category: "lainnya", campus: "salemba", condition: "LIKE_NEW", image: "/seed/lainnya.svg", days: 4 },
-    { id: "prod-sepeda-lipat", seller: "bagas@student.gunadarma.ac.id", title: "Sepeda Mini Lipat 16 Inch", description: "Sepeda lipat 16 inci untuk jarak dekat di dalam kampus. Rem dan rantai baru disetel.", price: 450000, category: "lainnya", campus: "cengkareng", condition: "GOOD", image: "/seed/lainnya.svg", days: 16, status: "BOOKED" },
-    { id: "prod-casing-hp", seller: "nadia@student.gunadarma.ac.id", title: "Casing HP iPhone 11 Clear Case", description: "Casing bening iPhone 11, masih transparan dan tidak kuning. Sudah terjual, terima kasih!", price: 25000, category: "lainnya", campus: "depok", condition: "NEW", image: "/seed/lainnya.svg", days: 18, status: "SOLD" },
+    { id: "prod-payung", seller: "raka@student.gunadarma.ac.id", title: "Payung Lipat Anti UV", description: "Payung lipat hitam dengan lapisan anti UV. Rangka masih kencang, masuk tas kecil.", price: 35000, category: "lainnya", campus: "jatiwaringin", condition: "LIKE_NEW", image: "/uploads/internet-payung-sq.jpg", days: 2 },
+    { id: "prod-tumbler", seller: "sinta@student.gunadarma.ac.id", title: "Tumbler Botol Minum 750ml", description: "Tumbler 750ml warna gelap, sumbat karet tidak bocor. Ikut sedotan dan sikat pembersih.", price: 40000, category: "lainnya", campus: "salemba", condition: "LIKE_NEW", image: "/uploads/internet-tumbler-sq.jpg", days: 4 },
+    { id: "prod-sepeda-lipat", seller: "bagas@student.gunadarma.ac.id", title: "Sepeda Mini Lipat 16 Inch", description: "Sepeda lipat 16 inci untuk jarak dekat di dalam kampus. Rem dan rantai baru disetel.", price: 450000, category: "lainnya", campus: "cengkareng", condition: "GOOD", image: "/uploads/internet-sepeda-lipat-sq.jpg", days: 16, status: "BOOKED" },
+    { id: "prod-casing-hp", seller: "nadia@student.gunadarma.ac.id", title: "Casing HP iPhone 11 Clear Case", description: "Casing bening iPhone 11, masih transparan dan tidak kuning. Sudah terjual, terima kasih!", price: 25000, category: "lainnya", campus: "depok", condition: "NEW", image: "/uploads/internet-casing-hp-sq.jpg", days: 18, status: "SOLD" },
   ] as const;
 
   const allProducts = [

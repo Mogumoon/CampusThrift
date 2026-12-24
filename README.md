@@ -42,8 +42,8 @@ Kalau `db:up` gagal dengan pesan `failed to connect to the docker API`, buka
 | Mahasiswa | `nadia@student.gunadarma.ac.id` | `password123` |
 | Admin | `admin@gunadarma.ac.id` | `admin12345` |
 
-Seed mengisi kampus UG, kategori, 5 user, 50 produk (40 di antaranya placeholder
-bergambar SVG seed, siap diganti admin), beberapa tawaran
+Seed mengisi kampus UG, kategori, 5 user, 50 produk (semua memakai foto asli di
+`public/uploads`, bisa diganti admin), beberapa tawaran
 (pending / counter / accepted / expired), wishlist, chat, dan notifikasi supaya
 semua halaman langsung bisa didemokan tanpa input manual. Akun demo sudah
 berstatus terverifikasi.
